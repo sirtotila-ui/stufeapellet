@@ -1,4 +1,9 @@
 import { useState } from "react";
+import heroStufa from "./assets/hero-stufa.png";
+import showroomImg from "./assets/showroom.png";
+import stufaVentilata from "./assets/stufa-ventilata.png";
+import stufaCanalizzata from "./assets/stufa-canalizzata.png";
+import stufaTermostufa from "./assets/stufa-termostufa.png";
 
 const WHATSAPP_NUMBER = "393331234567"; // solo cifre, senza +
 const PHONE_NUMBER_DISPLAY = "+39 333 123 4567";
@@ -534,24 +539,18 @@ function App() {
         }
 
         .hero-media {
-          background-color: #E5E7EB;
-          border-radius: 16px;
-          min-height: 260px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 2rem;
-          text-align: center;
-          color: var(--text-muted);
-          font-size: 0.95rem;
+          background-color: #e5e7eb;
+          border-radius: 18px;
           border: 1px solid var(--border);
-          box-shadow: var(--shadow-card);
+          box-shadow: 0 18px 45px rgba(15,23,42,0.18);
+          overflow: hidden;
         }
 
-        @media (min-width: 900px) {
-          .hero-media {
-            min-height: 320px;
-          }
+        .hero-media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
         }
 
         /* Chi siamo */
@@ -569,18 +568,19 @@ function App() {
         }
 
         .about-media {
-          background-color: #E5E7EB;
-          border-radius: 16px;
+          background-color: #e5e7eb;
+          border-radius: 18px;
           min-height: 220px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 2rem;
-          text-align: center;
-          color: var(--text-muted);
-          font-size: 0.95rem;
           border: 1px solid var(--border);
           box-shadow: var(--shadow-card);
+          overflow: hidden;
+        }
+
+        .about-media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
         }
 
         .about-title {
@@ -630,10 +630,14 @@ function App() {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 1.5rem;
-          text-align: center;
-          color: var(--text-muted);
-          font-size: 0.9rem;
+          overflow: hidden;
+        }
+
+        .card-media-placeholder img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
         }
 
         .card-body {
@@ -667,24 +671,7 @@ function App() {
           font-size: 0.9rem;
           color: var(--text-body);
           line-height: 1.7;
-          margin: 0 0 0.9rem;
-        }
-
-        .card-cta {
-          font-size: 0.9rem;
-          font-weight: 600;
-          color: var(--accent);
-          display: inline-flex;
-          align-items: center;
-          gap: 0.25rem;
-          cursor: pointer;
-          padding-bottom: 0.1rem;
-          border-bottom: 1px solid transparent;
-          transition: border-color 0.2s ease;
-        }
-
-        .card-cta:hover {
-          border-color: var(--accent);
+          margin: 0 0 1.1rem;
         }
 
         .products-brands {
@@ -924,6 +911,7 @@ function App() {
           padding: 1rem 1.2rem;
           cursor: pointer;
           gap: 0.75rem;
+          background-color: #f9fafb;
         }
 
         .faq-question {
@@ -936,14 +924,14 @@ function App() {
           width: 26px;
           height: 26px;
           border-radius: 999px;
-          border: 1px solid var(--border);
+          border: none;
           display: flex;
           align-items: center;
           justify-content: center;
           font-size: 1rem;
           color: var(--text-heading);
           flex-shrink: 0;
-          background-color: var(--bg-alt);
+          background-color: transparent;
         }
 
         .faq-body {
@@ -965,6 +953,11 @@ function App() {
           color: var(--text-body);
           line-height: 1.7;
           margin: 0.3rem 0 0;
+        }
+
+        .btn-card {
+          padding: 0.75rem 1.4rem;
+          font-size: 0.9rem;
         }
 
         /* Footer */
@@ -1023,6 +1016,12 @@ function App() {
 
         .footer-link {
           color: rgba(255,255,255,0.7);
+           background: transparent;
+           border: none;
+           padding: 0;
+           text-align: left;
+           display: inline-flex;
+           align-items: center;
           cursor: pointer;
           transition: color 0.2s ease;
         }
@@ -1100,7 +1099,14 @@ function App() {
         }
 
         .whatsapp-icon {
-          font-size: 1.6rem;
+          width: 26px;
+          height: 26px;
+        }
+
+        .whatsapp-icon svg {
+          width: 100%;
+          height: 100%;
+          display: block;
         }
 
         @media (max-width: 480px) {
@@ -1112,20 +1118,6 @@ function App() {
       `}</style>
 
       <div className="page-root">
-        {/* Top Bar */}
-        <div className="top-bar">
-          <div className="container top-bar-inner">
-            <div className="top-bar-left">
-              <span>📞 <a href={`tel:${PHONE_NUMBER_TEL}`} style={{ color: "#ffffff" }}>{PHONE_NUMBER_DISPLAY}</a></span>
-              <span>·</span>
-              <span>✉️ <a href={`mailto:${EMAIL_ADDRESS}`} style={{ color: "#ffffff" }}>{EMAIL_ADDRESS}</a></span>
-            </div>
-            <div className="top-bar-right">
-              <span>🕐 Lun-Ven 8:30-18:30 · Sab 9:00-12:30</span>
-            </div>
-          </div>
-        </div>
-
         {/* Navbar */}
         <div className="navbar-wrapper">
           <div className="container">
@@ -1271,8 +1263,11 @@ function App() {
                 </a>
               </div>
             </div>
-            <div className="hero-media">
-              <span>[Foto stufa a pellet in soggiorno moderno]</span>
+            <div className="hero-media" aria-hidden="true">
+              <img
+                src={heroStufa}
+                alt="Stufa a pellet accesa in un soggiorno moderno e luminoso"
+              />
             </div>
           </div>
         </section>
@@ -1282,8 +1277,11 @@ function App() {
           <div className="container">
             <div className="section-label">Chi Siamo</div>
             <div className="about-inner">
-              <div className="about-media">
-                <span>[Foto showroom con stufe a pellet esposte]</span>
+              <div className="about-media" aria-hidden="true">
+                <img
+                  src={showroomImg}
+                  alt="Showroom con diverse stufe a pellet esposte"
+                />
               </div>
               <div>
                 <h2 className="about-title">
@@ -1325,7 +1323,10 @@ function App() {
             <div className="products-grid">
               <article className="card">
                 <div className="card-media-placeholder">
-                  <span>[Foto stufa a pellet ventilata]</span>
+                  <img
+                    src={stufaVentilata}
+                    alt="Stufa a pellet ventilata accesa"
+                  />
                 </div>
                 <div className="card-body">
                   <div className="card-tag">Più Venduta</div>
@@ -1336,18 +1337,20 @@ function App() {
                   </p>
                   <button
                     type="button"
-                    className="card-cta"
+                    className="btn btn-primary btn-card"
                     onClick={() => handleScrollTo("cta")}
                   >
-                    <span>Richiedi Info</span>
-                    <span>→</span>
+                    Richiedi Info
                   </button>
                 </div>
               </article>
 
               <article className="card">
                 <div className="card-media-placeholder">
-                  <span>[Foto stufa a pellet canalizzata]</span>
+                  <img
+                    src={stufaCanalizzata}
+                    alt="Stufa a pellet canalizzata con scarico installato a parete"
+                  />
                 </div>
                 <div className="card-body">
                   <div className="card-tag">Per Tutta la Casa</div>
@@ -1359,18 +1362,20 @@ function App() {
                   </p>
                   <button
                     type="button"
-                    className="card-cta"
+                    className="btn btn-primary btn-card"
                     onClick={() => handleScrollTo("cta")}
                   >
-                    <span>Richiedi Info</span>
-                    <span>→</span>
+                    Richiedi Info
                   </button>
                 </div>
               </article>
 
               <article className="card">
                 <div className="card-media-placeholder">
-                  <span>[Foto termostufa a pellet]</span>
+                  <img
+                    src={stufaTermostufa}
+                    alt="Termostufa a pellet collegata all'impianto di riscaldamento"
+                  />
                 </div>
                 <div className="card-body">
                   <div className="card-tag">Massima Efficienza</div>
@@ -1382,11 +1387,10 @@ function App() {
                   </p>
                   <button
                     type="button"
-                    className="card-cta"
+                    className="btn btn-primary btn-card"
                     onClick={() => handleScrollTo("cta")}
                   >
-                    <span>Richiedi Info</span>
-                    <span>→</span>
+                    Richiedi Info
                   </button>
                 </div>
               </article>
@@ -1723,7 +1727,15 @@ function App() {
           className="whatsapp-floating"
           aria-label="Chatta su WhatsApp"
         >
-          <span className="whatsapp-icon">💬</span>
+          <span className="whatsapp-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="16" fill="#25D366" />
+              <path
+                d="M16 7.2c-4.75 0-8.6 3.78-8.6 8.44 0 1.49.41 2.93 1.18 4.2L8 25l5.36-1.73c1.2.66 2.55 1 3.94 1 4.75 0 8.6-3.78 8.6-8.44C25.9 10.98 20.75 7.2 16 7.2zm0 1.87c3.67 0 6.65 2.9 6.65 6.48 0 3.57-2.98 6.48-6.65 6.48-1.22 0-2.42-.34-3.46-.98l-.25-.15-3.17 1.02 1.03-3.02-.17-.28a5.6 5.6 0 0 1-.9-3.07c0-3.57 2.98-6.48 6.65-6.48zm-3.1 2.84c-.16-.37-.33-.38-.49-.39l-.42-.01c-.15 0-.4.06-.61.29-.21.23-.8.78-.8 1.9 0 1.12.82 2.2.93 2.35.11.15 1.57 2.49 3.88 3.39 1.92.76 2.3.61 2.71.57.41-.04 1.34-.55 1.53-1.08.19-.53.19-.99.13-1.08-.06-.09-.21-.15-.43-.26-.22-.11-1.34-.66-1.55-.74-.21-.08-.36-.11-.52.11-.16.23-.6.74-.74.89-.13.15-.27.17-.49.06-.22-.11-.94-.36-1.79-1.12-.66-.59-1.11-1.33-1.24-1.55-.13-.23-.01-.35.1-.46.11-.11.22-.25.33-.38.11-.13.15-.23.22-.38.07-.15.03-.29-.02-.4-.05-.11-.48-1.17-.67-1.6z"
+                fill="#ffffff"
+              />
+            </svg>
+          </span>
         </a>
       </div>
     </>
